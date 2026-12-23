@@ -169,7 +169,7 @@ const vStaff = () => `<section class="band"><h1>${L('Staff of CHC Nanpur', 'स�
   <p class="fine">${L('Phone numbers, photos taken for attendance, and locations are never shown on this public page.', 'फ़ोन नंबर, हाज़िरी की फ़ोटो और स्थान इस सार्वजनिक पृष्ठ पर कभी नहीं दिखते।')}</p></section>`;
 
 function vLogin() {
-  return `<section class="login"><div class="pane"><h1>${L('Log in', 'लॉगिन')}</h1><form data-f="login" novalidate>
+  return `<section class="login"><div class="pane"><h1>${L('Log in', 'लॉगिन')}</h1><div class="note warn"><p>${L('This is a demo. Do not type a real password. Nothing you enter is sent anywhere.', 'यह डेमो है। असली पासवर्ड न लिखें। यहाँ लिखी कोई जानकारी कहीं नहीं भेजी जाती।')}</p></div><form data-f="login" novalidate>
   <label for="ph">${L('Phone number', 'फ़ोन नंबर')}</label><input id="ph" inputmode="numeric" autocomplete="off" maxlength="10" value="${esc(S.lph || '')}" placeholder="10 ${L('digits', 'अंक')}">
   <label for="pw">${L('Password', 'पासवर्ड')}</label><div class="pw"><input id="pw" type="password" autocomplete="off" value="${S.lph ? 'nanpur123' : ''}"><button type="button" data-a="eye">${L('Show', 'दिखाएँ')}</button></div>
   <p class="err" role="alert"></p><button class="b pri big" type="submit">${L('Log in', 'लॉगिन करें')}</button></form>

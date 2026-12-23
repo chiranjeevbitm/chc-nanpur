@@ -21,5 +21,7 @@ All staff except Dr. Deepak Kumar are made up. Anything entered stays in that br
 
 ## Changing the demo
 
+GitHub Pages should serve the branch `claude/serene-allen-56yva1` from `/ (root)`, so each push there updates the live demo.
+
 Edit the files in `demo/src`, then run `python3 demo/build.py` to rebuild `demo/index.html`.
 Fonts are Mukta and Anek Devanagari, under the SIL Open Font License.
