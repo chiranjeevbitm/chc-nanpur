@@ -89,7 +89,7 @@ const I = {
   home: '<path d="M4 10.500L12 4l8 6.500V20h-5.500v-5.500h-5V20H4z"/>', cal: '<path d="M4.500 6h15v13.500h-15zM4.500 10.500h15M8.500 3.500V7M15.500 3.500V7"/>', note: '<path d="M6 3.500h8.500L18 7v13.500H6zM9 11.500h6M9 15h4"/>', user: '<circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.8-4 3.600-6 7.500-6s6.700 2 7.500 6"/>',
   cam: '<path d="M3.500 8h4l1.700-2.500h5.600L16.500 8h4v11h-17z"/><circle cx="12" cy="13" r="3.500"/>', net: '<path d="M3 10a13 13 0 0 1 18 0M6.200 13.500a8.500 8.500 0 0 1 11.600 0M9.400 17a4 4 0 0 1 5.200 0"/>', off: '<path d="M4 4l16 16M3 10a13 13 0 0 1 4.500-2.900M12 6.500a13 13 0 0 1 9 3.500M9.400 17a4 4 0 0 1 5.200 0"/>',
   today: '<path d="M4.500 4.500h6v7h-6zM13.500 4.500h6v4h-6zM13.500 11.500h6v8h-6zM4.500 14.500h6v5h-6z"/>', review: '<path d="M4 8V4.500h3.500M16.500 4.500H20V8M20 16v3.500h-3.500M7.500 19.500H4V16M8.500 12.200l2.500 2.500 4.800-5.400"/>', register: '<path d="M4 5h16v14H4zM4 9.700h16M4 14.300h16M9.500 5v14M14.800 5v14"/>', people: '<circle cx="9" cy="8.500" r="3.500"/><path d="M2.800 19.500c.6-3.600 3-5.300 6.200-5.300s5.600 1.700 6.200 5.300M15.500 5.300a3.500 3.500 0 0 1 0 6.400M17.500 14.600c2 .6 3.300 2.200 3.700 4.900"/>', rules: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1.800V6M12 18v4.200M1.800 12H6M18 12h4.200"/>', log: '<path d="M12 7.500V12l3 2"/><circle cx="12" cy="12" r="8.200"/>',
-  staff: '<path d="M9.500 4h5v5h-5zM4 15h5v5H4zM15 15h5v5h-5zM12 9v3.200M6.500 15v-2.800h11V15"/>', plan: '<path d="M6 4.500h12M6 9.500h12M6 14.500h7M6 19.500h4"/>', find: '<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>', out: '<path d="M14 4.500h5.500v15H14M4 12h11M11.500 8.500L15 12l-3.500 3.500"/>', next: '<path d="M9.500 6l6 6-6 6"/>', prev: '<path d="M14.500 6l-6 6 6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', pin: '<path d="M12 21c-4.500-4.700-6.500-7.900-6.500-11a6.500 6.500 0 0 1 13 0c0 3.100-2 6.300-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>', down: '<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 20h15"/>', plus: '<path d="M12 5v14M5 12h14"/>'
+  staff: '<path d="M9.500 4h5v5h-5zM4 15h5v5H4zM15 15h5v5h-5zM12 9v3.200M6.500 15v-2.800h11V15"/>', plan: '<path d="M6 4.500h12M6 9.500h12M6 14.500h7M6 19.500h4"/>', find: '<circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/>', out: '<path d="M14 4.500h5.500v15H14M4 12h11M11.500 8.500L15 12l-3.500 3.500"/>', next: '<path d="M9.500 6l6 6-6 6"/>', prev: '<path d="M14.500 6l-6 6 6 6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', pin: '<path d="M12 21c-4.500-4.700-6.500-7.900-6.500-11a6.500 6.500 0 0 1 13 0c0 3.100-2 6.300-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>', down: '<path d="M12 4v11M7.500 11l4.500 4.500 4.500-4.500M4.500 20h15"/>', plus: '<path d="M12 5v14M5 12h14"/>', more: '<path d="M5 7h14M5 12h14M5 17h14"/>', tune: '<path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/>'
 };
 const ic = k => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
 const B = (a, label, cls = '', extra = '') => `<button type="button" class="b ${cls}" data-a="${a}" ${extra}>${label}</button>`;
@@ -98,7 +98,7 @@ const seg = (a, cur, opts, label) => `<div class="seg" role="group" aria-label="
 const sel = (id, opts, cur, extra = '') => `<select id="${id}" ${extra}>${opts.map(([v, t]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
 let toastT;
 function toast(msg, undo) {
-  const t = $('#toast'); t.innerHTML = `<span>${msg}</span>${undo ? `<button type="button" data-a="undo">${L('Undo', 'वापस लें')}</button>` : ''}`; t.className = 'on'; toast.undo = undo;
+  const t = $('#toast'); t.innerHTML = `<span>${msg}</span>${undo ? `<button type="button" data-a="undo">${L('Undo', 'वापस लें')}</button>` : ''}`; if (t.showPopover) { t.popover = 'manual'; if (t.matches(':popover-open')) t.hidePopover(); t.showPopover(); } t.className = 'on'; toast.undo = undo;
   clearTimeout(toastT); toastT = setTimeout(() => t.className = '', undo ? 7000 : 3600);
 }
 
@@ -113,7 +113,7 @@ function markMap(big) {
   ${tagG(Math.max(-ext + u * 24, Math.min(ext - u * 24, x)), y > ext - u * 34 ? y - u * 18 : y + u * 18, u, dist(d), col)}</g></svg>`;
 }
 function presenceMap() {
-  const R = S.cfg.radius, ext = Math.max(R * 1.3, 58), r = 4.3 * ext / 65;
+  const R = S.cfg.radius, sm = innerWidth < 700, ext = sm ? Math.max(R * 1.13, 56) : Math.max(R * 1.3, 58), r = sm ? ext * .095 : 4.3 * ext / 65;
   const list = active().filter(p => S.cat === 'all' || p.cat === S.cat).map(p => ({ p, m: markOf(p.id), c: todayCode(p) })).filter(o => o.m && o.m.rev !== 'rej' && o.c !== 'F');
   const pts = list.map(o => { const [x, y] = xy(Math.min(o.m.d, ext - r * 1.5), o.m.deg); return { ...o, x, y }; });
   for (let k = 0; k < 90; k++) {
@@ -124,7 +124,7 @@ function presenceMap() {
     }
   }
   return `<svg class="map pres" viewBox="${-ext} ${-ext} ${ext * 2} ${ext * 2}" role="group" aria-label="${L('Staff inside the circle now', 'अभी घेरे के अंदर कर्मी')}">${ground(R, ext)}
-  ${pts.map(o => `<g class="pt" data-a="person" data-v="${o.p.id}" tabindex="0" role="button" aria-label="${esc(nm(o.p))}, ${T(ST[o.c])}, ${dist(o.m.d)}"><title>${esc(nm(o.p))}, ${dist(o.m.d)}, ${o.m.t}</title>${faceG(o.p, o.x, o.y, r, '#fff')}${o.m.rev === 'pending' ? `<circle cx="${o.x}" cy="${o.y}" r="${r * 1.42}" fill="none" stroke="#fff" stroke-width="${r * .16}" stroke-dasharray="${r * .42} ${r * .32}"/>` : ''}${o.c === 'L' ? `<circle cx="${o.x + r * .85}" cy="${o.y - r * .85}" r="${r * .42}" fill="#b45309" stroke="#fff" stroke-width="${r * .14}"/>` : ''}</g>`).join('')}
+  ${pts.map(o => `<g class="pt" data-a="person" data-v="${o.p.id}" tabindex="0" role="button" aria-label="${esc(nm(o.p))}, ${T(ST[o.c])}, ${dist(o.m.d)}"><title>${esc(nm(o.p))}, ${dist(o.m.d)}, ${o.m.t}</title><circle cx="${o.x}" cy="${o.y}" r="${r * 1.3}" fill="transparent"/>${faceG(o.p, o.x, o.y, r, '#fff')}${o.m.rev === 'pending' ? `<circle cx="${o.x}" cy="${o.y}" r="${r * 1.42}" fill="none" stroke="#fff" stroke-width="${r * .16}" stroke-dasharray="${r * .42} ${r * .32}"/>` : ''}${o.c === 'L' ? `<circle cx="${o.x + r * .85}" cy="${o.y - r * .85}" r="${r * .42}" fill="#b45309" stroke="#fff" stroke-width="${r * .14}"/>` : ''}</g>`).join('')}
   ${tagG(0, R, ext / 150, dist(R), '#111827')}</svg>`;
 }
 
@@ -138,7 +138,7 @@ const note = () => `<div class="demo"><span>${L('Demo with sample data. All staf
 const finder = () => `<button type="button" class="find" data-a="dlg" data-v="cmd" aria-label="${L('Search', 'खोजें')}">${ic('find')}<span>${L('Search', 'खोजें')}</span><kbd>${/Mac|iP/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd></button>`;
 function header() {
   return `${note()}<header class="top">${logo()}<nav aria-label="${L('Main', 'मुख्य')}">${link('home', L('Home', 'मुख्य पृष्ठ')) + link('staff', L('Staff', 'कर्मी')) + link('plan', L('How it works', 'यह कैसे चलता है'))}${S.user && !isMgr() ? link('me', L('My attendance', 'मेरी हाज़िरी')) : ''}</nav>
-  <div class="right">${finder()}${langs()}${isMgr() ? B('go', L('Dashboard', 'डैशबोर्ड'), 'pri', `data-v="${isAdmin() ? 'today' : 'review'}"`) : ''}${S.user ? `<button type="button" class="who" data-a="logout" title="${L('Log out', 'लॉगआउट')}" aria-label="${L('Log out', 'लॉगआउट')}">${face(me())}${ic('out')}</button>` : B('go', L('Log in', 'लॉगिन'), 'pri', 'data-v="login"')}</div></header>`;
+  <div class="right">${finder()}${langs()}${isMgr() ? B('go', L('Dashboard', 'डैशबोर्ड'), 'pri', `data-v="${isAdmin() ? 'today' : 'review'}"`) : ''}${S.user ? `<button type="button" class="who" data-a="who" title="${L('Log out', 'लॉगआउट')}" aria-label="${innerWidth < 601 ? L('Profile', 'प्रोफ़ाइल') : L('Log out', 'लॉगआउट')}">${face(me())}${ic('out')}</button>` : B('go', L('Log in', 'लॉगिन'), 'pri', 'data-v="login"')}</div></header>`;
 }
 function sidebar() {
   const m = me();
@@ -146,6 +146,10 @@ function sidebar() {
   ${isAdmin() ? `<div><small>${L('Manage', 'प्रबंधन')}</small>${link('people', L('Accounts', 'खाते'), 'people') + link('rules', L('Rules', 'नियम'), 'rules') + link('log', L('Activity', 'गतिविधि'), 'log')}</div>` : ''}<div><small>${L('Centre', 'केंद्र')}</small>${link('staff', L('Staff', 'कर्मी'), 'staff') + link('me', L('My attendance', 'मेरी हाज़िरी'), 'user') + link('plan', L('How it works', 'यह कैसे चलता है'), 'plan')}</div></nav>
   <div class="ub">${face(m)}<span><strong>${esc(nm(m))}</strong><small>${esc(post(m))}</small></span><button type="button" data-a="logout" aria-label="${L('Log out', 'लॉगआउट')}" title="${L('Log out', 'लॉगआउट')}">${ic('out')}</button></div></aside>`;
 }
+/* phones: bottom bar for managers, the rest under More */
+const TABS = () => [['today', L('Today', 'आज'), 'today'], ['review', L('Review', 'समीक्षा'), 'review'], ['register', L('Register', 'पंजी'), 'register'], isAdmin() ? ['people', L('Accounts', 'खाते'), 'people'] : ['staff', L('Staff', 'कर्मी'), 'staff']];
+const MORE = () => [...(isAdmin() ? [['rules', L('Rules', 'नियम'), 'rules'], ['log', L('Activity', 'गतिविधि'), 'log'], ['staff', L('Staff', 'कर्मी'), 'staff']] : []), ['me', L('My attendance', 'मेरी हाज़िरी'), 'user'], ['plan', L('How it works', 'यह कैसे चलता है'), 'plan'], ['home', L('Home', 'मुख्य पृष्ठ'), 'home']];
+const mtabs = () => { const t = TABS(), n = queue().length + pendReq().length; return `<nav class="ptabs mtab" aria-label="${L('Work', 'कार्य')}">${t.map(([k, x, i]) => `<button type="button" data-a="go" data-v="${k}" ${S.route === k ? 'aria-current="page"' : ''}>${ic(i)}${x}${k === 'review' && n ? `<b>${n}</b>` : ''}</button>`).join('')}<button type="button" data-a="dlg" data-v="more" ${t.some(x => x[0] === S.route) ? '' : 'aria-current="true"'}>${ic('more')}${L('More', 'और')}</button></nav>`; };
 /* ---------- public pages ---------- */
 function vHome() {
   const n = c => active().filter(s => s.cat === c.id), on = active().filter(p => ['P', 'L'].includes(todayCode(p))).length;
@@ -204,6 +208,7 @@ function vMine(p) {
       : `<div class="done">${chip(c === 'N' ? 'P' : c)}<div class="io"><div><small>${L('Came', 'आए')}</small><b>${i.t}</b></div><div><small>${L('Left', 'गए')}</small><b>${o ? o.t : '––:––'}</b></div></div><p>${i.queued ? L('Saved on this phone. It will be sent when the network returns.', 'फ़ोन में सुरक्षित है। नेटवर्क आने पर भेजी जाएगी।') : i.rev === 'pending' ? L('Photo is with the reviewer.', 'फ़ोटो समीक्षक के पास है।') : L('Photo approved.', 'फ़ोटो स्वीकृत।')}</p></div>${S.cfg.out && !o ? btn('out', L('Mark leaving', 'जाने की हाज़िरी')) : ''}`}
   <h3>${L('Last 7 days', 'पिछले 7 दिन')}</h3><div class="wk">${w.map(d => { const k = code(p, d) || 'O'; return `<div><small>${fd(d, { weekday: 'narrow' })}</small><span title="${T(ST[k])}">${sic(k)}</span><small>${dt(d).getDate()}</small></div>`; }).join('')}</div>`;
 }
+const gpsT = () => S.base ? L('Check my distance', 'मेरी दूरी जाँचें') : L('Use my real location', 'मेरा असली स्थान लें');
 function vFlow(p) {
   const f = S.flow, { d } = here(), v = judge(d, S.sim.acc), back = `<button type="button" class="back" data-a="back">${ic('prev')}${L('Back', 'पीछे')}</button>`, dots = n => `<div class="dots" aria-label="${L('Step', 'चरण')} ${n} / 3">${[1, 2, 3].map(k => `<i class="${k <= n ? 'on' : ''}"></i>`).join('')}</div>`;
   if (f.step === 1) {
@@ -211,11 +216,11 @@ function vFlow(p) {
       edge: ['warn', L('Just outside, but GPS is weak', 'थोड़ा बाहर, पर GPS कमज़ोर है'), L('You can continue. The reviewer will check this one.', 'आप आगे बढ़ सकते हैं। समीक्षक इसे देखेंगे।')],
       out: ['bad', L('You are outside the circle', 'आप घेरे से बाहर हैं'), L(`Move ${dist(Math.max(1, d - S.cfg.radius))} closer and check again.`, `${dist(Math.max(1, d - S.cfg.radius))} पास आएँ और फिर जाँचें।`)] }[v];
     return `${back}${dots(1)}<h2>${L('Where are you?', 'आप कहाँ हैं?')}</h2>${markMap()}<div id="after"><div class="note ${M[0]}" role="status"><b>${M[1]}</b><p>${M[2]}</p></div>
-    ${v === 'out' ? '' : B('toSelfie', L('Next: take selfie', 'आगे: सेल्फ़ी लें'), 'pri big wide')}
+    ${v === 'out' ? '' : B('toSelfie', L('Next: take selfie', 'आगे: सेल्फ़ी लें'), 'pri big wide')}${B('gps', ic('pin') + gpsT(), 'big wide mob')}
     ${S.cfg.field && f.kind === 'in' ? (f.askField ? `<form data-f="field"><label for="fplace">${L('Where is your duty today?', 'आज आपकी ड्यूटी कहाँ है?')}</label>${sel('fplace', PLACES.map(x => [x[0], T(x)]), PLACES[0][0])}<button class="b pri big wide" type="submit">${L('Continue with field duty', 'क्षेत्र ड्यूटी से आगे बढ़ें')}</button></form>` : B('askField', L('I am on field duty', 'मैं क्षेत्र ड्यूटी पर हूँ'), 'big wide')) : ''}</div>`;
   }
-  if (f.step === 2) return `${back}${dots(2)}<h2>${L('Take a selfie', 'सेल्फ़ी लें')}</h2><div class="view ${f.shot ? 'shot' : ''}">${f.shot ? (f.url ? `<img class="selfie" src="${f.url}" alt="${L('Your selfie', 'आपकी सेल्फ़ी')}">` : selfie(p, { verdict: f.field ? 'field' : 'in' })) : f.cam ? '<video id="vid" playsinline muted autoplay></video>' : selfie(p, { verdict: f.field ? 'field' : 'in' })}${f.shot ? '' : '<span class="oval"></span>'}</div>
-    ${f.shot ? `${B('send', S.sim.net ? L('Send', 'भेजें') : L('Save on phone', 'फ़ोन में रखें'), 'pri big wide')}${B('retake', L('Take again', 'फिर से लें'), 'big wide')}` : `<p class="mid">${L('Keep your face inside the oval', 'चेहरा घेरे के अंदर रखें')}</p><button type="button" class="shutter" data-a="shoot" aria-label="${L('Take photo', 'फ़ोटो लें')}"></button>`}`;
+  if (f.step === 2) return `${back}${dots(2)}<h2>${L('Take a selfie', 'सेल्फ़ी लें')}</h2><div class="view ${f.shot ? 'taken' : ''}">${f.shot ? (f.url ? `<img class="selfie" src="${f.url}" alt="${L('Your selfie', 'आपकी सेल्फ़ी')}">` : selfie(p, { verdict: f.field ? 'field' : 'in' })) : f.cam ? '<video id="vid" playsinline muted autoplay></video>' : selfie(p, { verdict: f.field ? 'field' : 'in' })}${f.shot ? '' : '<span class="oval"></span>'}</div>
+    ${f.shot ? `${B('send', S.sim.net ? L('Send', 'भेजें') : L('Save on phone', 'फ़ोन में रखें'), 'pri big wide')}${B('retake', L('Take again', 'फिर से लें'), 'big wide')}` : `<p class="mid">${L('Keep your face inside the oval', 'चेहरा घेरे के अंदर रखें')}</p><button type="button" class="shutter" data-a="shoot" aria-label="${L('Take photo', 'फ़ोटो लें')}"></button>${f.cam ? '' : f.camFail ? `<label class="b big wide pickf">${ic('cam')}${L('Open the phone camera', 'फ़ोन का कैमरा खोलें')}<input type="file" accept="image/*" capture="user" data-i="file" class="vh"></label>` : B('cam', ic('cam') + L('Use my camera', 'मेरा कैमरा खोलें'), 'big wide mob')}`}`;
   const m = f.mark;
   return `${dots(3)}<div class="fin"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="44" fill="none" stroke="#15803d" stroke-width="4" pathLength="1" transform="rotate(-90 50 50)"/><path class="tick" d="M33 51.500l12 12 23-27" fill="none" stroke="#15803d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <h2>${m.kind === 'out' ? L('Leaving time saved', 'जाने का समय दर्ज हुआ') : L('Attendance marked', 'हाज़िरी लग गई')}</h2><p class="bigt">${m.t}</p><p>${m.verdict === 'field' ? L('Field duty: ', 'क्षेत्र ड्यूटी: ') + esc(T(PLACES.find(x => x[0] === m.place) || [m.place, m.place])) : L(`${dist(m.d)} from the centre point`, `केंद्र बिंदु से ${dist(m.d)}`)}</p>${m.kind === 'in' && isLate(m) ? chip('L') : ''}
@@ -237,15 +242,21 @@ function vReq(p) {
   return `<h2>${L('Requests', 'अनुरोध')}</h2>${B('dlg', L('Ask for leave', 'छुट्टी माँगें'), 'pri big wide', 'data-v="leave"')}${B('dlg', L('Ask for a correction', 'सुधार माँगें'), 'big wide', 'data-v="fix"')}
   <h3>${L('Sent by you', 'आपके भेजे हुए')}</h3>${l.length ? l.map(r => `<div class="rq"><b>${r.type === 'leave' ? L('Leave', 'छुट्टी') : L('Correction', 'सुधार')}, ${span(r)}</b><span class="tag ${r.st}">${reqSt(r.st)}</span><p>${esc(T(r.reason))}</p></div>`).join('') : `<p class="mid">${L('Nothing sent yet.', 'अभी कुछ नहीं भेजा।')}</p>`}`;
 }
-const vPro = p => `<div class="prof">${face(p)}<h2>${esc(nm(p))}</h2><p>${esc(post(p))}</p></div><dl>${[[L('Staff code', 'कर्मी कोड'), p.code], [L('Phone', 'फ़ोन'), p.phone], [L('Department', 'विभाग'), T([catOf(p.cat).en, catOf(p.cat).hi])], [L('Shift', 'शिफ़्ट'), T([SHIFTS[p.shift].en, SHIFTS[p.shift].hi]) + ', ' + SHIFTS[p.shift].from + '–' + SHIFTS[p.shift].to], [L('Reports to', 'रिपोर्ट'), p.boss && P(p.boss) ? nm(P(p.boss)) : L('Civil Surgeon, Sitamarhi', 'सिविल सर्जन, सीतामढ़ी')]].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${B('dlg', L('Change password', 'पासवर्ड बदलें'), 'big wide', 'data-v="mypw"')}${B('dlg', L('How my photo and location are used', 'मेरी फ़ोटो और स्थान का उपयोग'), 'big wide', 'data-v="priv"')}`;
-function vMe() {
-  const sp = { gate: [18, 32, 9], in: [12, 16, 8], edge: [44, 40, 22], far: [420, 480, 12] }, { d } = here();
-  const cur = Object.keys(sp).find(k => sp[k][0] === S.sim.x && sp[k][1] === S.sim.y && sp[k][2] === S.sim.acc) || '';
-  return `<section class="stage">${phone()}<aside class="ctl" id="ctl"><h2>${L('Change the situation', 'स्थिति बदलकर देखें')}</h2><p>${L('These controls are only in the demo. They show how the phone reacts.', 'ये बटन केवल डेमो में हैं। इनसे दिखता है कि फ़ोन क्या करेगा।')}</p>
-  <h3>${L('Where the person is', 'व्यक्ति कहाँ है')}</h3>${seg('spot', cur, [['in', L('OPD', 'ओपीडी')], ['gate', L('Gate', 'गेट')], ['edge', L('Edge, weak GPS', 'किनारा, कमज़ोर GPS')], ['far', L('Market', 'बाज़ार')]], L('Place', 'स्थान'))}<p class="hint">${S.flow && S.flow.step === 1 ? L('Or drag the marker on the map.', 'या नक़्शे पर चिह्न को खींचें।') : L('Open “Mark attendance” to see the map.', 'नक़्शा देखने के लिए “हाज़िरी लगाएँ” खोलें।')}</p>
+const vPro = p => `<div class="prof">${face(p)}<h2>${esc(nm(p))}</h2><p>${esc(post(p))}</p></div><dl>${[[L('Staff code', 'कर्मी कोड'), p.code], [L('Phone', 'फ़ोन'), p.phone], [L('Department', 'विभाग'), T([catOf(p.cat).en, catOf(p.cat).hi])], [L('Shift', 'शिफ़्ट'), T([SHIFTS[p.shift].en, SHIFTS[p.shift].hi]) + ', ' + SHIFTS[p.shift].from + '–' + SHIFTS[p.shift].to], [L('Reports to', 'रिपोर्ट'), p.boss && P(p.boss) ? nm(P(p.boss)) : L('Civil Surgeon, Sitamarhi', 'सिविल सर्जन, सीतामढ़ी')]].map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>${B('dlg', L('Change password', 'पासवर्ड बदलें'), 'big wide', 'data-v="mypw"')}${B('dlg', L('How my photo and location are used', 'मेरी फ़ोटो और स्थान का उपयोग'), 'big wide', 'data-v="priv"')}${B('logout', ic('out') + L('Log out', 'लॉगआउट'), 'big wide mob')}`;
+const SPOTS = () => [['in', L('OPD', 'ओपीडी')], ['gate', L('Gate', 'गेट')], ['edge', L('Edge, weak GPS', 'किनारा, कमज़ोर GPS')], ['far', L('Market', 'बाज़ार')]];
+const SP = { gate: [18, 32, 9], in: [12, 16, 8], edge: [44, 40, 22], far: [420, 480, 12] }, spotNow = () => Object.keys(SP).find(k => SP[k][0] === S.sim.x && SP[k][1] === S.sim.y && SP[k][2] === S.sim.acc) || '';
+function ctlBody() {
+  const cur = spotNow();
+  return `<h2>${L('Change the situation', 'स्थिति बदलकर देखें')}</h2><p>${L('These controls are only in the demo. They show how the phone reacts.', 'ये बटन केवल डेमो में हैं। इनसे दिखता है कि फ़ोन क्या करेगा।')}</p>
+  <h3>${L('Where the person is', 'व्यक्ति कहाँ है')}</h3>${seg('spot', cur, SPOTS(), L('Place', 'स्थान'))}<p class="hint">${S.flow && S.flow.step === 1 ? L('Or drag the marker on the map.', 'या नक़्शे पर चिह्न को खींचें।') : L('Open “Mark attendance” to see the map.', 'नक़्शा देखने के लिए “हाज़िरी लगाएँ” खोलें।')}</p>
   <h3>${L('Time', 'समय')}</h3>${seg('clock', S.sim.clock, [['09:05', '09:05'], ['09:40', '09:40 ' + L('late', 'देर')], ['17:05', '17:05 ' + L('going home', 'छुट्टी')]], L('Time', 'समय'))}
   <h3>${L('Mobile network', 'मोबाइल नेटवर्क')}</h3>${seg('net', S.sim.net ? 1 : 0, [[1, L('Working', 'चालू')], [0, L('No network', 'बंद')]], L('Network', 'नेटवर्क'))}
-  <h3>${L('Try it on your own phone', 'अपने फ़ोन पर आज़माएँ')}</h3><p>${L('Make the spot you are standing on the centre, then walk away and check again. Your photo and location stay in this browser.', 'जहाँ आप खड़े हैं उसे केंद्र मानें, फिर दूर जाकर दोबारा जाँचें। फ़ोटो और स्थान इसी ब्राउज़र में रहते हैं।')}</p><div class="row">${B('gps', S.base ? L('Check my distance', 'मेरी दूरी जाँचें') : L('Use my real location', 'मेरा असली स्थान लें'))}${B('cam', L('Use my camera', 'मेरा कैमरा खोलें'))}</div></aside></section>`;
+  <h3>${L('Try it on your own phone', 'अपने फ़ोन पर आज़माएँ')}</h3><p>${L('Make the spot you are standing on the centre, then walk away and check again. Your photo and location stay in this browser.', 'जहाँ आप खड़े हैं उसे केंद्र मानें, फिर दूर जाकर दोबारा जाँचें। फ़ोटो और स्थान इसी ब्राउज़र में रहते हैं।')}</p><div class="row">${B('gps', gpsT())}${B('cam', L('Use my camera', 'मेरा कैमरा खोलें'))}</div>`;
+}
+const simText = () => { const at = SPOTS().find(x => x[0] === spotNow()); return `${L('Demo', 'डेमो')}: ${S.sim.clock}, ${at ? at[1] : dist(here().d)}, ${S.sim.net ? L('network on', 'नेटवर्क चालू') : L('no network', 'नेटवर्क बंद')}`; };
+function vMe() {
+  const f = S.flow;
+  return `<section class="stage">${isMgr() ? `<button type="button" class="back mob" data-a="go" data-v="${isAdmin() ? 'today' : 'review'}">${ic('prev')}${L('Dashboard', 'डैशबोर्ड')}</button>` : ''}${f && f.step > 1 ? '' : `<button type="button" class="simb mob" data-a="dlg" data-v="ctl">${ic('tune')}<span><strong>${L('Change the situation', 'स्थिति बदलकर देखें')}</strong><small>${simText()}</small></span>${ic('next')}</button>`}${phone()}<aside class="ctl" id="ctl">${ctlBody()}</aside></section>`;
 }
 
 /* ---------- manager pages ---------- */
@@ -350,6 +361,8 @@ const vPlan = () => `<section class="band first"><h1>${L('How one attendance tra
 function dialog() {
   const d = S.dlg; if (!d) return ''; const x = `<button type="button" class="x" data-a="close" aria-label="${L('Close', 'बंद करें')}">${ic('x')}</button>`, err = '<p class="err" role="alert"></p>', sub = (t) => `<button class="b pri big wide" type="submit">${t}</button>`;
   if (d.t === 'cmd') return `<div class="cq">${ic('find')}<input id="cq" data-i="cq" type="search" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cl" aria-label="${L('Search', 'खोजें')}" placeholder="${L('Search staff or go to a page', 'कर्मी खोजें या पृष्ठ पर जाएँ')}">${kbd('Esc')}</div><div id="cl" role="listbox">${cmdList('')}</div>`;
+  if (d.t === 'ctl') return `${x}<div class="ctl">${ctlBody()}</div>`;
+  if (d.t === 'more') return `${x}<h2>${L('More', 'और')}</h2><div class="mr">${MORE().map(([k, t, i]) => `<button type="button" data-a="jump" data-v="${k}" ${S.route === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${t}</span></button>`).join('')}<button type="button" data-a="logout">${ic('out')}<span>${L('Log out', 'लॉगआउट')}</span></button></div>`;
   if (d.t === 'person') {
     const p = P(d.id), c = todayCode(p), ch = []; let b = p; while (b && b.boss && P(b.boss)) { b = P(b.boss); ch.push(b); }
     const days = Array.from({ length: 30 }, (_, i) => addD(TODAY, -i - 1)), t = tally(p, days), due = days.length - (t.O || 0) - (t.V || 0), m = markOf(p.id);
@@ -411,26 +424,29 @@ const A = {
   lang(v) { S.lang = v; document.documentElement.lang = v; render(); }, view(v) { S.view = v; render(); }, cat(v) { S.route = 'staff'; S.view = 'list'; S.cat = v; S.q = ''; render(true); }, catf(v) { S.cat = v; render(); },
   as(v) { login(v); S.route = v === 'sk' ? 'me' : v === 'am' ? 'review' : 'today'; S.cat = 'all'; render(true); },
   fill(v) { S.lph = P(v).phone; render(); $('form[data-f=login] [type=submit]').focus(); }, eye(v, el) { const i = $('#pw'), s = i.type === 'password'; i.type = s ? 'text' : 'password'; el.textContent = s ? L('Hide', 'छिपाएँ') : L('Show', 'दिखाएँ'); },
-  logout() { stopCam(); S.user = null; S.route = 'home'; S.flow = null; S.lph = ''; render(true); },
+  who() { if (innerWidth > 600) return A.logout(); if (isMgr()) return A.dlg('more'); stopCam(); S.flow = null; S.route = 'me'; S.tab = 'pro'; render(true); },
+  logout() { stopCam(); S.dlg = null; S.user = null; S.route = 'home'; S.flow = null; S.lph = ''; render(true); },
   reset() { stopCam(); const l = S.lang; S = fresh(l); render(true); toast(L('Demo data is back to the start.', 'डेमो डेटा शुरुआत पर लौट आया।')); },
   tab(v) { S.tab = v; render(); }, flow(v) { S.flow = { step: 1, kind: v }; render(); }, back() { stopCam(); if (S.flow.step === 2) S.flow = { step: 1, kind: S.flow.kind }; else S.flow = null; render(); },
   toSelfie() { S.flow.step = 2; render(); }, askField() { S.flow.askField = true; render(); $('#fplace').focus(); },
   shoot() { const f = S.flow, v = $('#vid'); if (v && v.videoWidth) { const c = document.createElement('canvas'); c.width = 320; c.height = 400; const s = Math.max(320 / v.videoWidth, 400 / v.videoHeight), w = v.videoWidth * s, h = v.videoHeight * s, g = c.getContext('2d'); g.translate(320, 0); g.scale(-1, 1); g.drawImage(v, (320 - w) / 2, (400 - h) / 2, w, h); f.url = c.toDataURL('image/jpeg', .7); stopCam(); f.cam = false; } else if (f.cam) return; f.shot = true; render(); },
-  retake() { const c = !!S.flow.url; S.flow.shot = false; S.flow.url = ''; render(); if (c) A.cam(); }, send() { doSend(); render(); }, closeFlow() { S.flow = null; S.tab = 'home'; render(); },
-  spot(v) { const q = { gate: [18, 32, 9], in: [12, 16, 8], edge: [44, 40, 22], far: [420, 480, 12] }[v]; [S.sim.x, S.sim.y, S.sim.acc] = q; render(); }, clock(v) { S.sim.clock = v; render(); },
-  net(v) { S.sim.net = v === '1'; const w = S.marks.filter(m => m.queued); if (S.sim.net && w.length) { w.forEach(m => { m.queued = false; m.rev = 'pending'; }); toast(L('Network is back. Saved attendance sent.', 'नेटवर्क आ गया। सुरक्षित हाज़िरी भेज दी गई।')); } render(); },
+  retake() { const c = !!S.flow.url; S.flow.shot = false; S.flow.url = ''; render(); if (c && !S.flow.camFail) A.cam(); }, send() { doSend(); render(); }, closeFlow() { S.flow = null; S.tab = 'home'; render(); },
+  spot(v) { [S.sim.x, S.sim.y, S.sim.acc] = SP[v]; S.dlg = null; render(); }, clock(v) { S.sim.clock = v; S.dlg = null; render(); },
+  net(v) { S.dlg = null; S.sim.net = v === '1'; const w = S.marks.filter(m => m.queued); if (S.sim.net && w.length) { w.forEach(m => { m.queued = false; m.rev = 'pending'; }); toast(L('Network is back. Saved attendance sent.', 'नेटवर्क आ गया। सुरक्षित हाज़िरी भेज दी गई।')); } render(); },
   gps() {
+    if (S.dlg) { S.dlg = null; render(); }
     if (!navigator.geolocation) return toast(L('This browser cannot give a location.', 'यह ब्राउज़र स्थान नहीं दे सकता।'));
     toast(L('Finding your location…', 'स्थान खोजा जा रहा है…'));
-    navigator.geolocation.getCurrentPosition(p => { const c = p.coords; if (!S.base) S.base = { lat: c.latitude, lng: c.longitude }; const k = 111320; S.sim.y = (c.latitude - S.base.lat) * k; S.sim.x = (c.longitude - S.base.lng) * k * Math.cos(S.base.lat * Math.PI / 180); S.sim.acc = Math.round(c.accuracy); if (!S.flow || S.flow.step !== 1) S.flow = { step: 1, kind: markOf(S.user) ? 'out' : 'in' }; render(); toast(L(`Centre set. Your GPS error is about ${dist(c.accuracy)}.`, `केंद्र तय हुआ। GPS की चूक लगभग ${dist(c.accuracy)} है।`)); },
+    navigator.geolocation.getCurrentPosition(p => { const c = p.coords, first = !S.base; if (S.route !== 'me') return; if (first) S.base = { lat: c.latitude, lng: c.longitude }; const k = 111320; S.sim.y = (c.latitude - S.base.lat) * k; S.sim.x = (c.longitude - S.base.lng) * k * Math.cos(S.base.lat * Math.PI / 180); S.sim.acc = Math.round(c.accuracy); if (!S.flow || S.flow.step !== 1) S.flow = { step: 1, kind: markOf(S.user) ? 'out' : 'in' }; render(); toast(first ? L(`Centre set. Your GPS error is about ${dist(c.accuracy)}.`, `केंद्र तय हुआ। GPS की चूक लगभग ${dist(c.accuracy)} है।`) : L(`You are ${dist(here().d)} from the centre. GPS error about ${dist(c.accuracy)}.`, `आप केंद्र से ${dist(here().d)} दूर हैं। GPS की चूक लगभग ${dist(c.accuracy)} है।`)); },
       e => toast(e.code === 1 ? L('Location permission was not given. Allow it in the browser and try again.', 'स्थान की अनुमति नहीं मिली। ब्राउज़र में अनुमति देकर फिर कोशिश करें।') : L('Could not get a location. Try near a window.', 'स्थान नहीं मिला। खिड़की के पास कोशिश करें।')), { enableHighAccuracy: true, maximumAge: 0, timeout: 15000 });
   },
   async cam() {
+    if (S.dlg) { S.dlg = null; render(); }
     try { if (!navigator.mediaDevices) throw 0; stopCam(); stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false }); if (S.route !== 'me') return stopCam(); S.flow = { ...(S.flow && S.flow.step < 3 ? S.flow : { kind: markOf(S.user) ? 'out' : 'in' }), step: 2, cam: true, shot: false, url: '' }; render(); }
-    catch (e) { toast(L('The camera did not open. Allow camera access, or continue with the sample photo.', 'कैमरा नहीं खुला। अनुमति दें या नमूना फ़ोटो से आगे बढ़ें।')); }
+    catch (e) { stopCam(); if (S.route === 'me') { S.flow = { ...(S.flow && S.flow.step < 3 ? S.flow : { kind: markOf(S.user) ? 'out' : 'in' }), step: 2, cam: false, camFail: true, shot: false, url: '' }; render(); } toast(L('The camera did not open. Allow camera access, or continue with the sample photo.', 'कैमरा नहीं खुला। अनुमति दें या नमूना फ़ोटो से आगे बढ़ें।')); }
   },
   jump(v) { S.dlg = null; $('#dlg').close(); A.go(v); }, mon(v) { S.month = v; render(); }, fixday(v) { S.dlg = { t: 'fix', day: v }; render(); }, dlg(v) { S.dlg = { t: v }; render(); }, person(v) { S.dlg = { t: 'person', id: v }; render(); }, close() { S.dlg = null; render(); },
-  pick(v) { S.sel = v; S.rejecting = false; render(); if (innerWidth < 800) $('#cmp').scrollIntoView({ block: 'start' }); }, filt(v) { S.filt = v; S.sel = null; S.rejecting = false; render(); }, askrej() { S.rejecting = true; render(); }, norej() { S.rejecting = false; render(); },
+  pick(v) { S.sel = v; S.rejecting = false; render(); if (innerWidth < 1181) $('#cmp').scrollIntoView({ block: 'start' }); }, filt(v) { S.filt = v; S.sel = null; S.rejecting = false; render(); }, askrej() { S.rejecting = true; render(); }, norej() { S.rejecting = false; render(); },
   approve() { decide('ok'); }, reject(v) { decide('rej', REJ[v]); },
   undo() { if (toast.undo) { toast.undo(); toast.undo = null; $('#toast').className = ''; render(); } },
   reqok(v) { const r = S.reqs.find(x => x.id === v); r.st = 'ok'; for (let d = r.from; d <= r.to; d = addD(d, 1)) S.edits[r.pid + '|' + d] = { c: r.type === 'leave' ? 'V' : 'P', r: r.reason }; const p = P(r.pid); log(`Approved ${r.type === 'leave' ? 'leave' : 'a correction'} for ${p.en}`, `${p.hi}: ${r.type === 'leave' ? 'छुट्टी' : 'सुधार'} स्वीकृत`); render(); toast(L('Approved. The register is updated.', 'स्वीकृत। पंजी में दर्ज हुआ।')); },
@@ -440,7 +456,7 @@ const A = {
   csv() {
     const days = daysOf(S.month), q = v => '"' + String(v).replace(/^([=+\-@])/, "'$1").replace(/"/g, '""') + '"', l = active().filter(p => S.cat === 'all' || p.cat === S.cat);
     const rows = [[L('Code', 'कोड'), L('Name', 'नाम'), L('Post', 'पद'), ...days.map(d => dt(d).getDate()), L('Worked', 'कार्य'), T(ST.L), T(ST.A)], ...l.map(p => { const t = tally(p, days); return [p.code, nm(p), post(p), ...days.map(d => { const c = code(p, d); return c ? L(ST[c][2], ST[c][3]) : ''; }), (t.P || 0) + (t.L || 0) + (t.F || 0), t.L || 0, t.A || 0]; })];
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = `chc-nanpur-register-${S.month}-demo.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); toast(L('Register downloaded.', 'पंजी डाउनलोड हुई।'));
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv' })); a.download = `chc-nanpur-register-${S.month}-demo.csv`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); toast(L('Register downloaded.', 'पंजी डाउनलोड हुई।'));
   },
   print() { window.print(); },
   copyans() { const t = 'CHC Nanpur attendance: decisions\n' + DECIDE.map(([k, q, o]) => `- ${q[0]} ${S.ans[k] === undefined ? '(not decided)' : o[S.ans[k]][0]}`).join('\n'); const ok = () => toast(L('Answers copied.', 'उत्तर कॉपी हुए।')); const old = () => { const x = document.createElement('textarea'); x.value = t; document.body.append(x); x.select(); document.execCommand('copy'); x.remove(); ok(); }; navigator.clipboard ? navigator.clipboard.writeText(t).then(ok, old) : old(); },
@@ -463,6 +479,7 @@ const F = {
   bulk(f) { const ids = [...f.querySelectorAll('input:checked')].map(i => i.value); S.marks.forEach(m => { if (ids.includes(m.id)) { m.rev = 'ok'; m.by = S.user; } }); if (ids.length) log(`Approved ${ids.length} photos`, `${ids.length} फ़ोटो स्वीकृत कीं`); S.dlg = null; S.sel = null; render(); toast(L(`${ids.length} photos approved.`, `${ids.length} फ़ोटो स्वीकृत।`)); }
 };
 const IN = {
+  file(v, e) { const f = e.files[0]; if (!f || !S.flow) return; const u = URL.createObjectURL(f), im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = 320; c.height = 400; const k = Math.max(320 / im.width, 400 / im.height), w = im.width * k, h = im.height * k; c.getContext('2d').drawImage(im, (320 - w) / 2, (400 - h) / 2, w, h); URL.revokeObjectURL(u); if (!S.flow || S.flow.step !== 2) return; S.flow.url = c.toDataURL('image/jpeg', .7); S.flow.shot = true; render(); }; im.onerror = () => toast(L('The photo is not clear', 'फ़ोटो साफ़ नहीं है')); im.src = u; },
   cq(v) { $('#cl').innerHTML = cmdList(v); },
   q(v) { S.q = v; $('#list').innerHTML = staffList(); }, q2(v) { S.q = v; $('#acc').innerHTML = accRows(); }, cat(v) { S.cat = v; render(); },
   rad(v, e) { S.cfg.radius = +v; e.style.setProperty('--p', (v - 25) / 1.75 + '%'); $('#rado').textContent = dist(+v); $('#rprev').innerHTML = rulePrev(); }, gra(v, e) { S.cfg.grace = +v; e.style.setProperty('--p', v / .6 + '%'); $('#grao').textContent = v + ' ' + L('min', 'मिनट'); $('#late').textContent = lateText(); },
@@ -471,6 +488,21 @@ const IN = {
 
 /* ---------- render ---------- */
 const V = { home: vHome, staff: vStaff, plan: vPlan, login: vLogin, me: vMe, today: vToday, review: vReview, register: vRegister, people: vPeople, rules: vRules, log: vLog };
+/* Back button and back swipe: one history entry per screen, step or sheet */
+const place = () => ({ route: S.route, view: S.route === 'staff' ? S.view : '', tab: S.route === 'me' ? S.tab : '', step: S.route === 'me' && S.flow ? S.flow.step : 0, dlg: S.dlg ? S.dlg.t : '', tour: S.tour }), same = (a, b) => Object.keys(a).every(k => a[k] === b[k]);
+let popping;
+function remember() {
+  if (popping) return; const n = place(), o = history.state;
+  try { if (!o || !o.route) history.replaceState(n, ''); else if (!same(n, o)) history[n.route === o.route && n.tour === o.tour && (o.dlg && !n.dlg || n.step < o.step) ? 'replaceState' : 'pushState'](n, ''); } catch (e) { }
+}
+addEventListener('popstate', e => {
+  const o = e.state; if (!o || !o.route) return; const was = place(); popping = true; S.rejecting = false;
+  if (o.tour >= 0) { if (o.tour !== S.tour) tourTo(o.tour); } else {
+    S.tour = -1; S.dlg = null; S.route = o.route; if (o.view) S.view = o.view; if (o.tab) S.tab = o.tab; if (o.step !== 2) stopCam();
+    if (!o.step || !S.flow || o.step > S.flow.step || S.flow.step === 3) S.flow = null; else if (o.step < S.flow.step) S.flow = { step: o.step, kind: S.flow.kind }; if (!S.flow) stopCam(); render(was.route !== S.route);
+  }
+  popping = false; if (same(was, place())) history.back(); else try { history.replaceState(place(), ''); } catch (e) { }
+});
 function countUp() {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; const t0 = performance.now(), l = [...document.querySelectorAll('[data-n]')];
   const f = t => { const u = Math.min(1, (t - t0) / 520), e = 1 - (1 - u) ** 3; l.forEach(x => x.textContent = Math.round(x.dataset.n * e)); if (u < 1 && l[0] && l[0].isConnected) requestAnimationFrame(f); }; requestAnimationFrame(f);
@@ -479,12 +511,12 @@ function render(top) {
   const r = S.route; if (['me'].includes(r) && !S.user || ['today', 'review', 'register'].includes(r) && !isMgr() || ['people', 'rules', 'log'].includes(r) && !isAdmin()) S.route = S.user ? 'me' : 'login';
   const app = $('#app'), rg = $('#reg'), sl = rg && [rg.scrollLeft, rg.scrollTop], fa = document.activeElement, key = fa && fa.dataset && fa.dataset.a ? `[data-a="${fa.dataset.a}"]${fa.dataset.v ? `[data-v="${CSS.escape(fa.dataset.v)}"]` : ''}` : fa && fa.id ? '#' + fa.id : '';
   document.documentElement.lang = S.lang; const moved = render.at !== S.route; render.at = S.route;
-  app.innerHTML = (inShell() ? `<div class="shell">${sidebar()}<div class="wk1">${note()}<main class="r-${S.route}${moved ? ' enter' : ''}">${V[S.route]()}</main></div></div>` : header() + `<main class="r-${S.route}${moved ? ' enter' : ''}">${V[S.route]()}</main>`) + dock();
+  app.innerHTML = (inShell() ? `<div class="shell">${sidebar()}<div class="wk1">${note()}<main class="r-${S.route}${moved ? ' enter' : ''}">${V[S.route]()}</main></div>${S.route === 'me' ? '' : mtabs()}</div>` : header() + `<main class="r-${S.route}${moved ? ' enter' : ''}">${V[S.route]()}</main>`) + dock();
   if (S.route === 'home') walk(); if (moved && S.route === 'today') countUp();
-  document.body.classList.toggle('touring', S.tour >= 0); document.title = L('Nanpur Haaziri', 'नानपुर हाज़िरी');
+  document.body.classList.toggle('touring', S.tour >= 0); document.body.classList.toggle('bar', S.tour < 0 && (S.route === 'me' ? !S.flow : inShell())); remember(); document.title = L('Nanpur Haaziri', 'नानपुर हाज़िरी');
   const D = $('#dlg'); if (S.dlg) { D.innerHTML = dialog(); D.className = 'd-' + S.dlg.t; if (!D.open) D.showModal(); } else if (D.open) D.close();
   const g = $('#reg'); if (g && sl && !top) { g.scrollLeft = sl[0]; g.scrollTop = sl[1]; } else if (g) { const t = $('.td', g); if (t) g.scrollLeft = t.offsetLeft + t.offsetWidth - g.clientWidth + 8; }
-  const v = $('#vid'); if (v && stream) v.srcObject = stream;
+  const v = $('#vid'); if (v && stream) { v.srcObject = stream; v.play().catch(() => { }); }
   if (top) scrollTo(0, 0); else if (key && !S.dlg) { const e = $(key); if (e) e.focus({ preventScroll: true }); }
   const cur = $('.side nav [aria-current]'), sn = $('.side nav'); if (cur && sn.scrollWidth > sn.clientWidth) sn.scrollLeft = cur.offsetLeft - 40;
   if (S.tour >= 0) { const e = $(TOUR[S.tour].s); if (e) { e.classList.add('spot'); if (top) requestAnimationFrame(() => { const b = e.getBoundingClientRect(), dk = $('.dock').offsetHeight, room = innerHeight - dk; scrollTo(0, Math.max(0, scrollY + b.top - Math.max(16, (room - b.height) / 2))); }); } }
@@ -496,9 +528,10 @@ addEventListener('input', e => { const k = e.target.dataset.i; if (k && k !== 'c
 addEventListener('change', e => { const k = e.target.dataset.i; if (k === 'cat') IN.cat(e.target.value); if (['rad', 'gra', 'cout', 'cfield', 'keep', 'lat', 'lng'].includes(k)) { log(`Changed the rules: ${S.cfg.radius} m, late after ${S.cfg.grace} min`, `नियम बदले: ${S.cfg.radius} मी, ${S.cfg.grace} मिनट बाद देर`); save(); } });
 let drag;
 const moveTo = (e, s) => { const b = s.getBoundingClientRect(), x = +s.dataset.ext; S.sim.x = Math.max(-x, Math.min(x, (e.clientX - b.left) / b.width * 2 * x - x)); S.sim.y = -Math.max(-x, Math.min(x, (e.clientY - b.top) / b.height * 2 * x - x)); if (S.sim.acc > 30) S.sim.acc = 8; };
-addEventListener('pointerdown', e => { const s = e.target.closest('#markmap'); if (s) { drag = true; moveTo(e, s); render(); e.preventDefault(); } });
-addEventListener('pointermove', e => { if (drag) { const s = $('#markmap'); if (s) { moveTo(e, s); const t = document.createElement('div'); t.innerHTML = vFlow(me()); for (const q of ['#mk', '#after']) { const a = $(q), b = $(q, t); if (a && b && a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; } } } });
-for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { if (drag) { drag = false; render(); } });
+const dragTo = (e, s) => { moveTo(e, s); const t = document.createElement('div'); t.innerHTML = vFlow(me()); for (const q of ['#mk', '#after']) { const a = $(q), b = $(q, t); if (a && b && a.innerHTML !== b.innerHTML) a.innerHTML = b.innerHTML; } };
+addEventListener('pointerdown', e => { const s = e.target.closest('#markmap'); if (s && e.isPrimary) { drag = true; dragTo(e, s); e.preventDefault(); } });
+addEventListener('pointermove', e => { const s = drag && e.isPrimary && $('#markmap'); if (s) dragTo(e, s); });
+for (const k of ['pointerup', 'pointercancel']) addEventListener(k, () => { if (!drag) return; drag = false; const c = $('#ctl'), b = $('.simb small'); if (c) c.innerHTML = ctlBody(); if (b) b.textContent = simText(); save(); });
 addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (S.dlg && S.dlg.t === 'cmd') A.close(); else if (!S.dlg) A.dlg('cmd'); return; }
   if (e.target.id === 'cq' && ['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) { e.preventDefault(); const l = [...document.querySelectorAll('#cl [role=option]')], i = l.findIndex(x => x.ariaSelected === 'true'); if (!l.length) return; if (e.key === 'Enter') return l[i].click(); const n = (i + (e.key === 'ArrowDown' ? 1 : -1) + l.length) % l.length; l[i].setAttribute('aria-selected', 'false'); l[n].setAttribute('aria-selected', 'true'); l[n].scrollIntoView({ block: 'nearest' }); return; }
@@ -508,6 +541,6 @@ addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('pt')) { e.preventDefault(); A.person(t.dataset.v); return; }
   if (S.route === 'review' && !S.dlg && S.sel && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(t.tagName)) { if (e.key.toLowerCase() === 'a') A.approve(); if (e.key.toLowerCase() === 'r') A.askrej(); }
 });
-let rw = innerWidth < 700; addEventListener('resize', () => { if (S.route === 'home' && rw !== innerWidth < 700) { rw = innerWidth < 700; render(); } });
+let rw = innerWidth < 700; addEventListener('resize', () => { if (['home', 'today'].includes(S.route) && rw !== innerWidth < 700) { rw = innerWidth < 700; render(); } });
 $('#dlg').addEventListener('cancel', e => { e.preventDefault(); A.close(); });
-S = load(); document.documentElement.lang = S.lang; render();
+history.scrollRestoration = 'manual'; S = load(); document.documentElement.lang = S.lang; render();
