@@ -1,12 +1,12 @@
 /* Demo data. Every person except Dr. Deepak Kumar (named in the brief) is made up. */
 const CATS = [
-  { id: 'doc', en: 'Doctors', hi: 'चिकित्सक', c: '#ffd76a', enD: 'OPD, emergency, dental and AYUSH', hiD: 'ओपीडी, इमरजेंसी, दंत और आयुष' },
-  { id: 'nur', en: 'Nursing', hi: 'नर्सिंग', c: '#f7b9cb', enD: 'GNM staff in the ward and labour room', hiD: 'वार्ड और प्रसव कक्ष के जीएनएम' },
-  { id: 'anm', en: 'ANM and field', hi: 'एएनएम और क्षेत्र', c: '#bfe0c4', enD: 'Vaccination, sub-centres, village visits', hiD: 'टीकाकरण, उपकेंद्र, गाँव भ्रमण' },
-  { id: 'tec', en: 'Pharmacy, lab and X-ray', hi: 'दवा, जाँच और एक्स-रे', c: '#bcdcee', enD: 'Medicines, tests, OT and counselling', hiD: 'दवा, जाँच, ओटी और परामर्श' },
-  { id: 'bpm', en: 'Block health office', hi: 'प्रखंड स्वास्थ्य इकाई', c: '#d6cdf2', enD: 'Management, accounts, community work', hiD: 'प्रबंधन, लेखा, सामुदायिक कार्य' },
-  { id: 'off', en: 'Office', hi: 'कार्यालय', c: '#e5dccb', enD: 'Clerk and data entry', hiD: 'लिपिक और डाटा एंट्री' },
-  { id: 'sup', en: 'Sahayak and support', hi: 'सहायक कर्मी', c: '#f8cba4', enD: 'Dresser, sahayak, driver, guard, cleaning', hiD: 'ड्रेसर, सहायक, चालक, गार्ड, सफ़ाई' }
+  { id: 'doc', en: 'Doctors', hi: 'चिकित्सक', c: '#2563b8', enD: 'OPD, emergency, dental and AYUSH', hiD: 'ओपीडी, इमरजेंसी, दंत और आयुष' },
+  { id: 'nur', en: 'Nursing', hi: 'नर्सिंग', c: '#b0336b', enD: 'GNM staff in the ward and labour room', hiD: 'वार्ड और प्रसव कक्ष के जीएनएम' },
+  { id: 'anm', en: 'ANM and field', hi: 'एएनएम और क्षेत्र', c: '#1a7a55', enD: 'Vaccination, sub-centres, village visits', hiD: 'टीकाकरण, उपकेंद्र, गाँव भ्रमण' },
+  { id: 'tec', en: 'Pharmacy, lab and X-ray', hi: 'दवा, जाँच और एक्स-रे', c: '#7447b8', enD: 'Medicines, tests, OT and counselling', hiD: 'दवा, जाँच, ओटी और परामर्श' },
+  { id: 'bpm', en: 'Block health office', hi: 'प्रखंड स्वास्थ्य इकाई', c: '#a4560f', enD: 'Management, accounts, community work', hiD: 'प्रबंधन, लेखा, सामुदायिक कार्य' },
+  { id: 'off', en: 'Office', hi: 'कार्यालय', c: '#4d5a6b', enD: 'Clerk and data entry', hiD: 'लिपिक और डाटा एंट्री' },
+  { id: 'sup', en: 'Sahayak and support', hi: 'सहायक कर्मी', c: '#0d7580', enD: 'Dresser, sahayak, driver, guard, cleaning', hiD: 'ड्रेसर, सहायक, चालक, गार्ड, सफ़ाई' }
 ];
 const SHIFTS = {
   G: { en: 'General', hi: 'सामान्य', from: '09:00', to: '17:00' },
@@ -97,10 +97,10 @@ const FLAGS = {
   field: ['Field duty', 'क्षेत्र ड्यूटी', 'Marked away from the CHC. Check the place against today’s duty plan.', 'सीएचसी से बाहर से हाज़िरी। आज की ड्यूटी योजना से स्थान मिलाएँ।'],
   latesent: ['Sent late, no network', 'नेटवर्क न होने से देर से भेजी', 'Taken on time and saved on the phone. Sent when the network came back.', 'समय पर ली गई और फ़ोन में सुरक्षित रही। नेटवर्क आने पर भेजी गई।']
 };
-/* st: status → label, short register letter, colour, symbol */
+/* status: label, short register letter, colour */
 const ST = {
-  P: ['Present', 'उपस्थित', 'P', 'उ', '#1c7a4a', '✓'], L: ['Late', 'देर से', 'L', 'दे', '#b86a00', '◔'],
-  F: ['Field duty', 'क्षेत्र ड्यूटी', 'F', 'क्षे', '#2467ad', '⌂'], V: ['On leave', 'छुट्टी पर', 'V', 'छु', '#6f6780', '–'],
-  O: ['Weekly off', 'साप्ताहिक अवकाश', 'O', 'सा', '#a59fb0', '·'], A: ['Absent', 'अनुपस्थित', 'A', 'अ', '#bf2743', '✕'],
-  N: ['Not marked', 'हाज़िरी नहीं लगी', 'N', 'न', '#bf2743', '!'], D: ['Shift not started', 'शिफ़्ट बाकी', 'D', '–', '#a59fb0', '…']
+  P: ['Present', 'उपस्थित', 'P', 'उ', '#15803d'], L: ['Late', 'देर से', 'L', 'दे', '#b45309'],
+  F: ['Field duty', 'क्षेत्र ड्यूटी', 'F', 'क्षे', '#1d5fd1'], V: ['On leave', 'छुट्टी पर', 'V', 'छु', '#64748b'],
+  O: ['Weekly off', 'साप्ताहिक अवकाश', 'O', 'सा', '#94a0b0'], A: ['Absent', 'अनुपस्थित', 'A', 'अ', '#c5283d'],
+  N: ['Not marked', 'हाज़िरी नहीं लगी', 'N', 'न', '#c5283d'], D: ['Shift not started', 'शिफ़्ट बाकी', 'D', '–', '#94a0b0']
 };

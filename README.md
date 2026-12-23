@@ -24,4 +24,8 @@ All staff except Dr. Deepak Kumar are made up. Anything entered stays in that br
 GitHub Pages should serve the branch `demo` from `/ (root)`, so each push there updates the live demo.
 
 Edit the files in `demo/src`, then run `python3 demo/build.py` to rebuild `demo/index.html`.
-Fonts are Mukta and Anek Devanagari, under the SIL Open Font License.
+Fonts are Geist and IBM Plex Sans Devanagari, under the SIL Open Font License (`demo/src/fonts`).
+
+Avatars are initials, with one colour per department. No photos of people are used.
+The aerial pictures are computer renders of an invented building, not the real CHC. To redo them, `pip install bpy pillow`, run
+`demo/render/site.py` for `hero`, `top` and `far`, then `demo/render/finish.py`.
