@@ -39,7 +39,7 @@ pages. Each finding is graded:
 | National norm: 1 essential specialist at a non-FRU CHC, 5 at an FRU; nurses by bed and shift | A | [IPHS 2022, CHC volume](https://nhm.gov.in/images/pdf/guidelines/iphs/iphs-revised-guidlines-2022/02-CHC_IPHS_Guidelines-2022.pdf) |
 
 **Not found:** the full 47-post table, whether Nanpur is one of the 135 upgraded centres, and the
-current staff list at Nanpur. The demo therefore uses 37 made-up staff across realistic posts.
+current staff list at Nanpur. The demo therefore uses 37 sample staff (36 made up, plus Dr. Deepak Kumar) across realistic posts.
 
 ## 3. CHC Nanpur itself
 
